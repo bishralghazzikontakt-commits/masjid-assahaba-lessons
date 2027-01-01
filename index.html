@@ -6,163 +6,120 @@
   <title>مكتبة الدروس الأسبوعية | مسجد الصحابة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* --- 1. تأثير ظهور العناصر عند فتح الصفحة --- */
-@keyframes slideUpFade {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* هوية مسجد الصحابة – Hamburg
+   كحلي 70% · كريمي 20% · ذهبي 10%
+   Amiri للعناوين · IBM Plex Sans Arabic للنص · Jost للاتيني */
+:root{
+  --bg-1:#244A72;--bg-2:#122739;--bg-3:#0F2236;
+  --card:#1A3858;--card-2:#15304D;
+  --gold:#D6B76A;--gold-light:#E8CD86;
+  --cream:#F7F6F1;--muted:#C9CED6;
+  --line:rgba(214,183,106,.32);--line-soft:rgba(247,246,241,.12);
+  --ar-head:'Amiri',serif;--ar-text:'IBM Plex Sans Arabic',system-ui,sans-serif;--latin:'Jost','IBM Plex Sans Arabic',sans-serif;
+  /* أسماء قديمة تبقى للتوافق */
+  --navy:#0F2236;--text:#F7F6F1;--gold-2:#D6B76A;
 }
 
-/* تطبيق الحركة على أقسام الموقع */
-header, .tabs, .course-panel, footer {
-  opacity: 0;
-  animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
+@keyframes slideUpFade{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+header,.tabs,.course-panel,footer{opacity:0;animation:slideUpFade .6s cubic-bezier(.16,1,.3,1) forwards}
+header{animation-delay:.1s}.tabs{animation-delay:.25s}.course-panel{animation-delay:.4s}footer{animation-delay:.55s}
 
-header { animation-delay: 0.1s; }
-.tabs { animation-delay: 0.25s; }
-.course-panel { animation-delay: 0.4s; }
-footer { animation-delay: 0.55s; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:var(--ar-text);font-size:17px;
+  background:var(--bg-3);background-image:radial-gradient(circle at 50% 0%,var(--bg-1) 0%,var(--bg-2) 55%,var(--bg-3) 100%);background-attachment:fixed}
+.page{width:min(100%,620px);min-height:100vh;margin:auto;padding:34px 24px 28px;position:relative;overflow:hidden}
 
-/* --- 2. تنسيق زر الرجوع للأعلى (متناسق مع ألوان الموقع) --- */
-.back-to-top {
-  position: fixed;
-  left: 16px;
-  bottom: calc(18px + env(safe-area-inset-bottom));
-  z-index: 100;
-  padding: 8px 14px;
-  border: 1px solid #f3dc95;
-  border-radius: 25px;
-  background: #11272d;
-  color: #fff0b7;
-  font-family: 'Noto Naskh Arabic', serif;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(12px);
-  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
-}
+/* ترويسة */
+.top,.tabs,.course,.footer{position:relative;z-index:1}
+.top{text-align:center;padding:4px 8px 28px}
+.logo{display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 auto}
+.logo-box{width:104px;height:123px;background:var(--cream);border-radius:17px;padding:6px;
+  box-shadow:0 0 0 1px rgba(180,146,54,.55),0 8px 22px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center}
+.logo-image{width:100%;height:100%;object-fit:contain;display:block;margin:0}
+.logo span{font-family:var(--latin);font-weight:500;font-size:13px;letter-spacing:.3em;color:var(--gold)}
+.top h1{font-family:var(--ar-head);font-weight:700;font-size:42px;line-height:1.25;margin:22px 0 6px;color:var(--cream)}
+.top p{margin:0;color:var(--muted);font-size:18px}
+.ornament{width:90px;height:2px;border-radius:2px;background:var(--gold);margin:24px auto 0;opacity:.9}
 
-.back-to-top.show {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
+/* زر المشاركة */
+.share-site-container{margin:22px 0 0;text-align:center}
+.share-site-btn{width:100%;min-height:50px;padding:10px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(247,246,241,.04);
+  color:var(--gold-light);font-family:var(--ar-text);font-size:17px;font-weight:600;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;transition:all .25s ease}
+.share-site-btn:hover{background:rgba(214,183,106,.12);border-color:var(--gold);transform:translateY(-2px)}
+.share-site-btn:active{transform:scale(.98)}
+.share-site-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-.back-to-top:hover {
-  background: #17353d;
-  border-color: #fff0b7;
-  
-}:root{--navy:#031b23;--navy-2:#062a35;--navy-3:#103741;--green:#064d40;--green-2:#08614e;--gold:#f4df9d;--gold-2:#d3ad57;--paper:#fffaf0;--line:rgba(244,223,157,.31);--text:#fffdf7;--muted:#c7d0cf}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--navy);color:var(--text);font-family:'Noto Naskh Arabic',serif;min-height:100vh;background-image:radial-gradient(circle at 10% 5%,rgba(211,173,87,.16),transparent 26%),radial-gradient(circle at 90% 75%,rgba(0,118,92,.22),transparent 30%)}
-.page{width:min(100%,620px);min-height:100vh;margin:auto;padding:34px 24px 28px;background:linear-gradient(155deg,rgba(12,41,48,.97),rgba(2,28,34,.98));box-shadow:0 0 70px rgba(0,0,0,.35);overflow:hidden;position:relative}.page:before{content:"";position:absolute;inset:-130px auto auto -145px;width:340px;height:340px;border:1px solid rgba(244,223,157,.16);border-radius:50%;pointer-events:none}.page:after{content:"";position:absolute;inset:270px -160px auto auto;width:320px;height:320px;border:1px solid rgba(244,223,157,.11);border-radius:50%;pointer-events:none}
-.top,.tabs,.course,.footer{position:relative;z-index:1}.top{text-align:center;padding:4px 8px 31px}
-.logo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  color: var(--gold);
-  font-family: 'Noto Naskh Arabic', serif;
-  letter-spacing: 1.5px;
-  font-size: 20px;
-  line-height: 1.15;
-  margin: 0 auto;
-}
+/* التبويبات */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:1px solid var(--line);border-radius:20px;padding:8px;margin-bottom:24px;background:rgba(15,34,54,.55)}
+.tab{width:100%;border:0;background:transparent;color:var(--muted);font-family:var(--ar-text);padding:14px 8px;border-radius:14px;cursor:pointer;transition:.25s}
+.tab small{display:block;font-size:14px;margin-bottom:1px}
+.tab strong{font-family:var(--ar-head);font-size:22px;font-weight:700}
+.tab.active{background:var(--gold);color:#132A44;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 
-.logo-image {
-  width: 100px;
-  height: auto;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto -30px auto;
-}
+/* بطاقة الدرس */
+.course{border:1px solid var(--line);border-radius:24px;padding:26px 22px 22px;background:linear-gradient(160deg,var(--card),var(--card-2));box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.course.fiqh{background:linear-gradient(160deg,var(--card),var(--card-2))}
+.eyebrow{position:relative;color:var(--gold);font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
+.course h2{position:relative;font-family:var(--ar-head);font-size:46px;font-weight:700;line-height:1.2;margin:20px 0 6px;color:var(--cream)}
+.course .sub{position:relative;color:var(--muted);font-size:19px;margin:0}
+.course .author{position:relative;color:var(--muted);font-size:17px;margin:2px 0 0}
+.meta{position:relative;display:grid;gap:12px;margin:24px 0 0}
+.meta div{border:1px solid var(--line-soft);border-radius:14px;padding:14px 16px;background:rgba(15,34,54,.45);font-size:17px;display:flex;align-items:center;gap:10px}
+.meta .icon{color:var(--gold)}
+.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.speaker-icon{width:28px;height:28px}
+.eyebrow .icon{width:22px;height:22px}
 
-/* تنسيق زر المشاركة الذهبي والداكن */
-.share-site-container {
-  margin: 20px 0 0;
-  text-align: center;
-}
+/* الموضع الحالي */
+.current{position:relative;z-index:1;margin:28px 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;display:flex;align-items:center;gap:18px}
+.bookmark{flex:0 0 76px;width:76px;height:76px;border-radius:18px;background:var(--gold);color:#132A44;display:grid;place-items:center}
+.bookmark .icon{width:30px;height:30px}
+.current .label{color:var(--gold);font-size:15px;font-weight:600}
+.current h3{font-family:var(--ar-head);font-weight:700;font-size:21px;line-height:1.45;margin:4px 0;color:var(--cream)}
+.current p{margin:2px 0;color:var(--muted);font-size:16px}
+.current .edition{font-size:14px;color:var(--muted);opacity:.85}
 
-.share-site-btn {
-  width: 100%;
-  min-height: 48px;
-  padding: 10px 18px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--gold);
-  font-family: 'Noto Naskh Arabic', serif;
-  font-size: 17px;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  transition: all 0.25s ease;
-}
+/* المجلدات */
+.section-title{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:end;margin:0 0 14px}
+.section-title h2{font-family:var(--ar-head);font-size:30px;margin:0}
+.section-title span{color:var(--muted);font-size:16px}
+.volumes{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.volume{min-height:140px;border:1px solid var(--line-soft);border-radius:18px;background:var(--card);color:var(--cream);font-family:var(--ar-head);font-size:23px;font-weight:700;cursor:pointer;padding:18px;text-align:right;display:flex;flex-direction:column;justify-content:space-between;transition:.22s}
+.volume:hover{border-color:var(--gold);transform:translateY(-2px)}
+.volume.current-volume{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.volume-label{align-self:flex-start}
+.volume.current-volume .volume-label{background:var(--gold);color:#132A44;border-radius:12px;padding:4px 10px;font-family:var(--ar-text);font-size:13px;font-weight:600}
+.volume .icon{width:28px;height:28px;align-self:flex-start;color:var(--gold)}
 
-.share-site-btn:hover {
-  background: rgba(244, 223, 157, 0.12);
-  border-color: var(--gold);
-  transform: translateY(-2px);
-}
+/* التحميل */
+.download,.fiqh-download{position:relative;z-index:1;border:1px solid var(--line);border-radius:20px;margin-top:20px;padding:20px;text-align:center;background:rgba(15,34,54,.35)}
+.download h3,.fiqh-download h3{font-family:var(--ar-head);font-size:26px;font-weight:700;margin:0}
+.download h3:empty,.fiqh-download h3:empty,.section-title h2:empty{display:none}
+.download p{color:var(--muted);margin:0 0 16px;font-size:16px}
+.pdf{display:block;text-decoration:none;color:#132A44;background:var(--gold);border-radius:14px;padding:15px;font-size:19px;font-family:var(--ar-text);font-weight:700;transition:.2s}
+.pdf:hover{background:var(--gold-light)}
 
-.share-site-btn:active {
-  transform: scale(0.98);
-}
+.hidden{display:none}
 
-.share-site-btn svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.top h1{font-family:'Noto Naskh Arabic',serif;font-size:42px;font-weight:600;line-height:1.12;margin:33px 0 5px}.top p{margin:0;color:var(--muted);font-size:19px}.ornament{width:100px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-2),transparent);margin:27px auto 0}
-.tabs{border:1px solid var(--line);border-radius:26px;padding:10px;margin-bottom:26px}.tab{width:100%;border:0;background:transparent;color:var(--muted);font:inherit;padding:16px 10px;border-radius:18px;cursor:pointer;transition:.25s}.tab small{display:block;font-size:15px;margin-bottom:1px}.tab strong{font-size:25px;font-weight:600}.tab.active{background:linear-gradient(110deg,#f8e8aa,#ead58d);color:#10232a;box-shadow:0 7px 20px rgba(0,0,0,.18)}
-.course{border:1px solid rgba(244,223,157,.32);border-radius:32px;padding:27px 23px 23px;background:linear-gradient(130deg,rgba(8,62,78,.86),rgba(5,35,43,.93));overflow:hidden}.course:before{content:"";position:absolute;width:280px;height:280px;top:-150px;left:-145px;border:1px solid rgba(255,255,255,.36);border-radius:50%;pointer-events:none}.course.fiqh{background:linear-gradient(130deg,rgba(5,93,73,.9),rgba(4,49,48,.94))}.eyebrow{position:relative;color:var(--gold);font-size:18px;display:flex;align-items:center;gap:7px}.course h2{position:relative;font-family:'Noto Naskh Arabic',serif;font-size:47px;font-weight:500;line-height:1.1;margin:26px 0 4px}.course .sub{position:relative;color:#d5dddd;font-size:21px;margin:0}.course .author{position:relative;color:#d5dddd;font-size:18px;margin:2px 0 0}.meta{position:relative;display:grid;gap:13px;margin:27px 0 0}.meta div{border:1px solid rgba(255,255,255,.15);border-radius:17px;padding:15px 17px;background:rgba(255,255,255,.055);font-size:19px}.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}.speaker-icon{width:29px;height:29px;stroke-width:1.8}.eyebrow .icon{width:23px;height:23px}.meta div{display:flex;align-items:center;gap:10px}
-.current{position:relative;z-index:1;margin:31px 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;display:flex;align-items:center;gap:18px}.bookmark{flex:0 0 82px;width:82px;height:82px;border-radius:20px;background:var(--gold);color:#173039;display:grid;place-items:center}.bookmark .icon{width:31px;height:31px}.current .label{color:var(--muted);font-size:18px}.current h3,.section-title h2,.download h3,.book h3{font-family:'Noto Naskh Arabic',serif;font-weight:600}.current h3 {
-  font-size: 17px !important;
-  line-height: 1.3 !important;
-  white-space: normal !important;
-  word-break: keep-all !important;
-  margin: 4px 0 !important;
-}
+/* التذييل */
+.footer{border-top:1px solid var(--line);margin-top:56px;padding-top:22px;text-align:center;color:var(--gold);font-family:var(--ar-text);font-weight:600;font-size:17px}
+.footer span{display:block;color:var(--muted);font-family:var(--latin);font-weight:400;direction:ltr;font-size:15px;margin-top:4px;letter-spacing:.02em}
+
+/* زر الرجوع للأعلى */
+.back-to-top{position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:100;padding:8px 14px;border:1px solid var(--gold);border-radius:22px;background:var(--bg-2);color:var(--gold-light);
+  font-family:var(--ar-text);font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease,visibility .3s}
+.back-to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.back-to-top:hover{background:var(--card)}
 
 @media(max-width:390px){
   .page{padding-inline:17px}
   .top h1{font-size:36px}
   .course h2{font-size:40px}
-  .volume{font-size:22px;min-height:135px}
-  .current h3{font-size:15px !important}
-}
-};margin-top:5px!important}
-.section-title{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:end;margin:0 0 16px}.section-title h2{font-size:34px;margin:0}.section-title span{color:var(--muted);font-size:18px}.volumes{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.volume{min-height:154px;border:1px solid rgba(255,255,255,.16);border-radius:24px;background:rgba(255,255,255,.075);color:#fff;font:inherit;font-size:25px;cursor:pointer;padding:19px;text-align:right;display:flex;flex-direction:column;justify-content:space-between;transition:.22s}.volume:hover{border-color:rgba(244,223,157,.7);background:rgba(244,223,157,.07);transform:translateY(-2px)}.volume.current-volume{border-color:var(--gold-2);background:rgba(244,223,157,.09)}.volume-label{align-self:flex-start;color:#fff}.volume.current-volume .volume-label{background:var(--gold);color:#16323a;border-radius:17px;padding:5px 10px;font-size:14px}.volume .icon{width:29px;height:29px;align-self:flex-start}
-.download{position:relative;z-index:1;border:1px solid var(--line);border-radius:25px;margin-top:21px;padding:21px;text-align:center}.download h3{font-size:29px;margin:0}.download p{color:var(--muted);margin:0 0 17px;font-size:17px}.pdf{display:block;text-decoration:none;color:#11272d;background:linear-gradient(90deg,#f3dc95,#fff0b7);border-radius:17px;padding:15px;font-size:20px;font-family:'Noto Naskh Arabic',serif;font-weight:700}
-.fiqh-download{position:relative;z-index:1;border:1px solid var(--line);border-radius:25px;margin-top:22px;padding:22px;text-align:center}.fiqh-download h3{font-size:28px;font-weight:600;margin:0 0 16px}.hidden{display:none}.footer{border-top:1px solid var(--line);margin-top:65px;padding-top:24px;text-align:center;color:var(--gold);font-size:19px}.footer span{display:block;color:var(--muted);font-family:'Noto Naskh Arabic',serif;direction:ltr;font-size:17px;margin-top:4px}
-@media(max-width:390px){.page{padding-inline:17px}.top h1{font-size:36px}.course h2{font-size:40px}.volume{font-size:22px;min-height:135px}.current h3 {
-  font-size: 22px !important;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  .volume{font-size:21px;min-height:128px}
+  .current h3{font-size:18px}
 }
   </style>
 </head>
@@ -170,7 +127,7 @@ footer { animation-delay: 0.55s; }
   <main class="page">
  <header class="top">
   <div class="logo">
-<img class="logo-image" src="شعار.png" alt="مسجد الصحابة" onerror="this.style.display='none'">    <span>MASJID ASSAHABA</span>
+<div class="logo-box"><img class="logo-image" src="logo-assahaba.png" alt="مسجد الصحابة – Masjid Assahaba" onerror="this.parentNode.style.display='none'"></div>    <span>MASJID ASSAHABA</span>
   </div>
   <h1>مكتبة الدروس الأسبوعية</h1>
   <p>الكتب المقررة والموضع الحالي لكل درس</p>
